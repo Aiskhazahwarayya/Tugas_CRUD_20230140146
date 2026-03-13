@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen KTP | Praktikum 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef0f3;
+            color: #1a1a2e;
+        }
+
+        /* ── HEADER ── */
+        .site-header {
+            background: #1a3a5c;
+            border-bottom: 4px solid #c8993a;
+            padding: 0;
+        }
+
+        .header-inner {
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-logo {
+            width: 52px; height: 52px;
+            background: #c8993a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .header-text h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        /* ── MAIN ── */
+        .main-wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 24px 24px 60px;
+        }
+
+        /* ── SECTION LABEL ── */
+        .section-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        /* ── FORM CARD ── */
+        .form-card {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-top: 3px solid #1a3a5c;
+            border-radius: 4px;
+            margin-bottom: 24px;
+        }
+
+        .form-card-header {
+            padding: 13px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-card-header h2 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #1a3a5c;
+        }
+
+        .form-card-header .badge-mode {
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 3px;
+            background: #e8f0f8;
+            color: #1a3a5c;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .form-card-header .badge-mode.edit {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .form-body { padding: 20px; }
+
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+
+        .form-label .required {
+            color: #dc2626;
+            margin-left: 2px;
+        }
+
+        .form-control, .form-select {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.86rem;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 7px 10px;
+            background: #fff;
+            color: #1a1a2e;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #1a3a5c;
+            box-shadow: 0 0 0 2px rgba(26,58,92,0.12);
+            outline: none;
+        }
+
+        .form-control::placeholder { color: #9ca3af; }
+
+        .form-divider {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 18px 0 16px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* ── BUTTONS ── */
+        .btn-simpan {
+            background: #1a3a5c;
+            color: #fff; border: none;
+            border-radius: 4px;
+            padding: 8px 22px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-simpan:hover { background: #142e4a; color: #fff; }
+
+        .btn-update {
+            background: #065f46;
+            color: #fff; border: none;
+            border-radius: 4px;
+            padding: 8px 22px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-update:hover { background: #064e3b; color: #fff; }
+
+        .btn-batal {
+            background: #fff;
+            color: #4b5563;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 8px 18px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-batal:hover { background: #f3f4f6; }
+
+        /* ── TABLE CARD ── */
+        .table-card {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-top: 3px solid #c8993a;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .table-card-header {
+            padding: 13px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .table-card-header h2 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .record-count {
+            font-size: 0.74rem;
+            color: #6b7280;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 3px;
+            padding: 2px 10px;
+        }
+
+        /* ── TABLE ── */
+        .table { margin: 0; font-size: 0.84rem; }
+
+        .table thead th {
+            background: #f3f4f6;
+            color: #374151;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border-bottom: 2px solid #d1d5db;
+            border-top: none;
+            padding: 10px 16px;
+        }
+
+        .table tbody td {
+            padding: 10px 16px;
+            vertical-align: middle;
+            border-color: #f0f0f0;
+            color: #1f2937;
+        }
+
+        .table tbody tr:hover { background: #f9fafb; }
+        .table tbody tr:last-child td { border-bottom: none; }
+
+        .status-lk {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 3px;
+        }
+
+        .status-pr {
+            display: inline-block;
+            background: #fdf2f8;
+            color: #9d174d;
+            border: 1px solid #fbcfe8;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 3px;
+        }
+
+        .btn-edit {
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            border-radius: 4px;
+            padding: 4px 13px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-edit:hover { background: #d97706; color: #fff; border-color: #d97706; }
+
+        .btn-hapus {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            border-radius: 4px;
+            padding: 4px 13px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-hapus:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+        .empty-row td {
+            text-align: center;
+            color: #9ca3af;
+            padding: 40px;
+            font-size: 0.84rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="site-header">
+    <div class="header-inner">
+        <div class="header-logo">🏛</div>
+        <div class="header-text">
+            <h1>Sistem Informasi Manajemen Data KTP</h1>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+    <!-- FORM -->
+    <p class="section-title">Formulir Data</p>
+    <div class="form-card">
+        <div class="form-card-header">
+            <h2 id="formTitle">Tambah Data KTP</h2>
+            <span class="badge-mode" id="badgeMode">INPUT</span>
+        </div>
+        <div class="form-body">
+            <form id="ktpForm">
+                <input type="hidden" id="ktpId">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nomor KTP (NIK) <span class="required">*</span></label>
+                        <input type="text" id="nomorKtp" class="form-control" placeholder="Masukkan 16 digit NIK" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nama Lengkap <span class="required">*</span></label>
+                        <input type="text" id="namaLengkap" class="form-control" placeholder="Nama sesuai KTP" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Tanggal Lahir <span class="required">*</span></label>
+                        <input type="date" id="tanggalLahir" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Jenis Kelamin <span class="required">*</span></label>
+                        <select id="jenisKelamin" class="form-select" required>
+                            <option value="" disabled selected>-- Pilih --</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Alamat <span class="required">*</span></label>
+                        <input type="text" id="alamat" class="form-control" placeholder="Kota/Kecamatan" required>
+                    </div>
+                </div>
+                <hr class="form-divider">
+                <div class="form-actions">
+                    <button type="button" id="btnCancel" class="btn btn-batal d-none" onclick="resetForm()">Batal</button>
+                    <button type="submit" id="btnSubmit" class="btn btn-simpan">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <p class="section-title">Daftar Data Penduduk</p>
+    <div class="table-card">
+        <div class="table-card-header">
+            <h2>Data KTP Terdaftar</h2>
+            <span class="record-count" id="recordCount">Memuat...</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>NIK</th>
+                    <th>Nama Lengkap</th>
+                    <th>Alamat</th>
+                    <th>Tanggal Lahir</th>
+                    <th>Jenis Kelamin</th>
+                    <th>Aksi</th>
+                </tr>
+                </thead>
+                <tbody id="ktpTableBody">
+                <tr class="empty-row"><td colspan="6">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const apiUrl = 'http://localhost:8080/ktp';
+    let isUpdate = false;
+
+    $(document).ready(function() {
+        loadKtp();
+
+        $('#ktpForm').submit(function(e) {
+            e.preventDefault();
+            const ktpData = {
+                nomorKtp: $('#nomorKtp').val(),
+                namaLengkap: $('#namaLengkap').val(),
+                alamat: $('#alamat').val(),
+                tanggalLahir: $('#tanggalLahir').val(),
+                jenisKelamin: $('#jenisKelamin').val()
+            };
+            if (isUpdate) {
+                updateKtp($('#ktpId').val(), ktpData);
+            } else {
+                addKtp(ktpData);
+            }
+        });
+    });
+
+    // 1. GET: Ambil Data
+    function loadKtp() {
+        $.get(apiUrl, function(response) {
+            let html = '';
+            if (response.status === 'success' && response.data.length > 0) {
+                response.data.forEach(ktp => {
+                    const badge = ktp.jenisKelamin === 'Laki-laki'
+                        ? `<span class="status-lk">Laki-laki</span>`
+                        : `<span class="status-pr">Perempuan</span>`;
+                    html += `
+                        <tr>
+                            <td>${ktp.nomorKtp}</td>
+                            <td>${ktp.namaLengkap}</td>
+                            <td>${ktp.alamat}</td>
+                            <td>${ktp.tanggalLahir}</td>
+                            <td>${badge}</td>
+                            <td>
+                                <button class="btn btn-edit me-1" onclick="editKtp(${ktp.id}, '${ktp.nomorKtp}', '${ktp.namaLengkap}', '${ktp.alamat}', '${ktp.tanggalLahir}', '${ktp.jenisKelamin}')">Edit</button>
+                                <button class="btn btn-hapus" onclick="deleteKtp(${ktp.id})">Hapus</button>
+                            </td>
+                        </tr>`;
+                });
+                $('#recordCount').text('Total: ' + response.data.length + ' data');
+            } else {
+                html = '<tr class="empty-row"><td colspan="6">Tidak ada data yang tersedia.</td></tr>';
+                $('#recordCount').text('Total: 0 data');
+            }
+            $('#ktpTableBody').html(html);
+        });
+    }
+
+    // 2. POST: Tambah Data
+    function addKtp(data) {
+        $.ajax({
+            url: apiUrl,
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: function() {
+                Swal.fire('Berhasil!', 'Data KTP baru telah disimpan.', 'success');
+                resetForm();
+                loadKtp();
+            },
+            error: function(xhr) {
+                let msg = xhr.responseJSON ? xhr.responseJSON.message : "Terjadi kesalahan server.";
+                Swal.fire('Gagal Simpan', msg, 'error');
+            }
+        });
+    }
+
+    // 3. PUT: Update Data
+    function updateKtp(id, data) {
+        $.ajax({
+            url: `${apiUrl}/${id}`,
+            type: 'PUT',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: function() {
+                Swal.fire('Terupdate!', 'Data KTP berhasil diperbarui.', 'success');
+                resetForm();
+                loadKtp();
+            },
+            error: function(xhr) {
+                let msg = xhr.responseJSON ? xhr.responseJSON.message : "Nomor KTP tersebut sudah terdaftar!";
+                Swal.fire('Update Gagal', msg, 'error');
+            }
+        });
+    }
+
+    // 4. DELETE: Hapus Data
+    function deleteKtp(id) {
+        Swal.fire({
+            title: 'Apakah anda yakin?',
+            text: "Data yang dihapus tidak bisa dikembalikan!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#6b7280',
+            confirmButtonText: 'Ya, Hapus!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: `${apiUrl}/${id}`,
+                    type: 'DELETE',
+                    success: function() {
+                        Swal.fire('Terhapus!', 'Data berhasil dihapus.', 'success');
+                        loadKtp();
+                    }
+                });
+            }
+        });
+    }
+
+    function editKtp(id, nomor, nama, alamat, tgl, jk) {
+        $('#ktpId').val(id);
+        $('#nomorKtp').val(nomor);
+        $('#namaLengkap').val(nama);
+        $('#alamat').val(alamat);
+        $('#tanggalLahir').val(tgl);
+        $('#jenisKelamin').val(jk);
+
+        $('#formTitle').text('Edit Data KTP');
+        $('#badgeMode').text('EDIT').addClass('edit');
+        $('#btnSubmit').removeClass('btn-simpan').addClass('btn-update').text('Update Data');
+        $('#btnCancel').removeClass('d-none');
+        isUpdate = true;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+        $('#ktpId').val('');
+        $('#ktpForm')[0].reset();
+        $('#formTitle').text('Tambah Data KTP');
+        $('#badgeMode').text('INPUT').removeClass('edit');
+        $('#btnSubmit').removeClass('btn-update').addClass('btn-simpan').text('Simpan Data');
+        $('#btnCancel').addClass('d-none');
+        isUpdate = false;
+    }
+</script>
+</body>
+</html>
